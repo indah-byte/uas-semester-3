@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOUTIQUE DELIMA - Sentuhan Keanggunan</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i data-feather="sun" class="sun-icon"></i>
+        <i data-feather="moon" class="moon-icon"></i>
+    </button>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="navbar-logo">
+            BOUTIQUE<span>DELIMA</span>
+        </a>
+
+        <div class="navbar-nav" id="navbarNav">
+            <a href="#home" data-section="home">Home</a>
+            <a href="#about" data-section="about">Tentang Kami</a>
+            <a href="#menu" data-section="menu">Koleksi</a>
+            <a href="#contact" data-section="contact">Kontak</a>
+        </div>
+
+        <div class="navbar-extra">
+            <button class="nav-icon" id="searchButton" aria-label="Search">
+                <i data-feather="search"></i>
+            </button>
+            <button class="nav-icon" id="wishlistButton" aria-label="Wishlist">
+                <i data-feather="heart"></i>
+                <span class="badge" id="wishlistBadge">0</span>
+            </button>
+            <button class="nav-icon" id="cartButton" aria-label="Shopping Cart">
+                <i data-feather="shopping-cart"></i>
+                <span class="badge" id="cartBadge">0</span>
+            </button>
+            <button class="nav-icon" id="hamburgerMenu" aria-label="Menu">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <button class="close-search" id="closeSearch">
+                <i data-feather="x"></i>
+            </button>
+            <div class="search-box">
+                <i data-feather="search"></i>
+                <input type="text" id="searchInput" placeholder="Cari dress impian Anda..." autocomplete="off">
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i data-feather="shopping-bag"></i> Keranjang Belanja</h3>
+            <button class="close-cart" id="closeCart">
+                <i data-feather="x"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i data-feather="shopping-cart"></i>
+                <p>Keranjang Anda masih kosong</p>
+                <small>Mulai belanja sekarang!</small>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-price" id="totalPrice">IDR 0</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" disabled>
+                <i data-feather="credit-card"></i>
+                Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Wishlist Sidebar -->
+    <div class="wishlist-sidebar" id="wishlistSidebar">
+        <div class="wishlist-header">
+            <h3><i data-feather="heart"></i> Favorit Saya</h3>
+            <button class="close-wishlist" id="closeWishlist">
+                <i data-feather="x"></i>
+            </button>
+        </div>
+        <div class="wishlist-items" id="wishlistItems">
+            <div class="empty-wishlist">
+                <i data-feather="heart"></i>
+                <p>Belum ada favorit</p>
+                <small>Tambahkan produk favorit Anda!</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="fade-in">Selamat Datang di <span>Boutique Delima</span></h1>
+            <p class="fade-in">Sentuhan keanggunan yang membuat Anda tampil berbeda dan percaya diri</p>
+            <a href="#menu" class="cta-btn fade-in">
+                <span>Lihat Koleksi</span>
+                <i data-feather="arrow-right"></i>
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <i data-feather="chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-title">
+            <h2><span>Tentang</span> Kami</h2>
+            <p>Kenapa memilih Boutique Delima?</p>
+        </div>
+
+        <div class="about-row">
+            <div class="about-img">
+                <img src="img/tentang.jpg" alt="Tentang Kami">
+            </div>
+            <div class="about-content">
+                <h3>Destinasi Fashion Terpercaya</h3>
+                <p>
+                    Butik Delima adalah destinasi fashion yang sempurna untuk wanita yang ingin tampil elegan dan stylish.
+                    Kami telah melayani ribuan pelanggan dengan kepuasan mencapai 98%.
+                </p>
+                <p>
+                    Kami menawarkan koleksi pakaian dan aksesoris yang unik dan eksklusif, dengan kualitas yang terjamin 
+                    dan harga yang kompetitif. Tim kami siap membantu Anda memilih pakaian yang sesuai dengan gaya dan 
+                    kebutuhan Anda.
+                </p>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <i data-feather="check-circle"></i>
+                        <span>Kualitas Premium</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-feather="check-circle"></i>
+                        <span>Harga Kompetitif</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-feather="check-circle"></i>
+                        <span>Desain Eksklusif</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-feather="check-circle"></i>
+                        <span>Pelayanan Terbaik</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="section-title">
+            <h2><span>Koleksi</span> Kami</h2>
+            <p>Menawarkan koleksi dress yang elegan dan stylish untuk berbagai kesempatan</p>
+        </div>
+
+        <!-- Filter & Sort -->
+        <div class="filter-container">
+            <div class="filter-group">
+                <label><i data-feather="filter"></i> Filter Harga:</label>
+                <select id="priceFilter">
+                    <option value="all">Semua Harga</option>
+                    <option value="0-1000000">< IDR 1.000.000</option>
+                    <option value="1000000-1500000">IDR 1.000.000 - 1.500.000</option>
+                    <option value="1500000-999999999">> IDR 1.500.000</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i data-feather="sort-amount-down"></i> Urutkan:</label>
+                <select id="sortFilter">
+                    <option value="default">Default</option>
+                    <option value="name-asc">Nama (A-Z)</option>
+                    <option value="name-desc">Nama (Z-A)</option>
+                    <option value="price-asc">Harga (Terendah)</option>
+                    <option value="price-desc">Harga (Tertinggi)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="menu-row" id="menuRow">
+            <!-- Product 1 -->
+            <div class="menu-card" data-id="1" data-name="Dress Elora" data-price="1200000" data-category="pesta">
+                <div class="card-badges">
+                    <span class="badge-new">New</span>
+                </div>
+                <button class="wishlist-btn" data-id="1" aria-label="Add to wishlist">
+                    <i data-feather="heart"></i>
+                </button>
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500" alt="Dress Elora" class="menu-card-img">
+                    <div class="card-overlay">
+                        <button class="quick-view-btn" data-id="1">
+                            <i data-feather="eye"></i> Lihat Detail
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-rating">
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <span>(4.9)</span>
+                    </div>
+                    <h3 class="menu-card-title">Dress Elora</h3>
+                    <p class="menu-card-desc">Dress mewah dengan detail bordir cantik, cocok untuk acara pesta formal. Terbuat dari bahan satin premium yang nyaman dan elegan.</p>
+                    <div class="card-details">
+                        <span class="card-stock"><i data-feather="package"></i> Stok: 15</span>
+                        <span class="card-category">Pesta</span>
+                    </div>
+                    <p class="menu-card-price">IDR 1.200.000</p>
+                    <button class="add-to-cart-btn" data-id="1">
+                        <i data-feather="shopping-cart"></i>
+                        Tambah ke Keranjang
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="menu-card" data-id="2" data-name="Dress Luna" data-price="985000" data-category="casual">
+                <div class="card-badges">
+                    <span class="badge-sale">Sale</span>
+                </div>
+                <button class="wishlist-btn" data-id="2" aria-label="Add to wishlist">
+                    <i data-feather="heart"></i>
+                </button>
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500" alt="Dress Luna" class="menu-card-img">
+                    <div class="card-overlay">
+                        <button class="quick-view-btn" data-id="2">
+                            <i data-feather="eye"></i> Lihat Detail
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-rating">
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star"></i>
+                        <span>(4.7)</span>
+                    </div>
+                    <h3 class="menu-card-title">Dress Luna</h3>
+                    <p class="menu-card-desc">Dress casual yang trendy dengan motif floral modern. Sempurna untuk acara santai maupun semi-formal. Breathable dan stylish!</p>
+                    <div class="card-details">
+                        <span class="card-stock"><i data-feather="package"></i> Stok: 22</span>
+                        <span class="card-category">Casual</span>
+                    </div>
+                    <p class="menu-card-price">IDR 985.000</p>
+                    <button class="add-to-cart-btn" data-id="2">
+                        <i data-feather="shopping-cart"></i>
+                        Tambah ke Keranjang
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="menu-card" data-id="3" data-name="Dress Eliana" data-price="1000000" data-category="kerja">
+                <button class="wishlist-btn" data-id="3" aria-label="Add to wishlist">
+                    <i data-feather="heart"></i>
+                </button>
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500" alt="Dress Eliana" class="menu-card-img">
+                    <div class="card-overlay">
+                        <button class="quick-view-btn" data-id="3">
+                            <i data-feather="eye"></i> Lihat Detail
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-rating">
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <span>(5.0)</span>
+                    </div>
+                    <h3 class="menu-card-title">Dress Eliana</h3>
+                    <p class="menu-card-desc">Dress profesional untuk wanita karir. Design minimalis namun tetap elegan. Ideal untuk meeting atau presentasi penting.</p>
+                    <div class="card-details">
+                        <span class="card-stock"><i data-feather="package"></i> Stok: 18</span>
+                        <span class="card-category">Kerja</span>
+                    </div>
+                    <p class="menu-card-price">IDR 1.000.000</p>
+                    <button class="add-to-cart-btn" data-id="3">
+                        <i data-feather="shopping-cart"></i>
+                        Tambah ke Keranjang
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="menu-card" data-id="4" data-name="Dress Bella" data-price="750000" data-category="casual">
+                <div class="card-badges">
+                    <span class="badge-sale">Sale</span>
+                </div>
+                <button class="wishlist-btn" data-id="4" aria-label="Add to wishlist">
+                    <i data-feather="heart"></i>
+                </button>
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500" alt="Dress Bella" class="menu-card-img">
+                    <div class="card-overlay">
+                        <button class="quick-view-btn" data-id="4">
+                            <i data-feather="eye"></i> Lihat Detail
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-rating">
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star"></i>
+                        <span>(4.6)</span>
+                    </div>
+                    <h3 class="menu-card-title">Dress Bella</h3>
+                    <p class="menu-card-desc">Dress simple dan nyaman untuk daily wear. Cocok untuk hangout bersama teman atau acara santai. Harga terjangkau!</p>
+                    <div class="card-details">
+                        <span class="card-stock"><i data-feather="package"></i> Stok: 30</span>
+                        <span class="card-category">Casual</span>
+                    </div>
+                    <p class="menu-card-price">IDR 750.000</p>
+                    <button class="add-to-cart-btn" data-id="4">
+                        <i data-feather="shopping-cart"></i>
+                        Tambah ke Keranjang
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="menu-card" data-id="5" data-name="Dress Zara" data-price="1100000" data-category="pesta">
+                <div class="card-badges">
+                    <span class="badge-new">New</span>
+                </div>
+                <button class="wishlist-btn" data-id="5" aria-label="Add to wishlist">
+                    <i data-feather="heart"></i>
+                </button>
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500" alt="Dress Zara" class="menu-card-img">
+                    <div class="card-overlay">
+                        <button class="quick-view-btn" data-id="5">
+                            <i data-feather="eye"></i> Lihat Detail
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-rating">
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <span>(4.8)</span>
+                    </div>
+                    <h3 class="menu-card-title">Dress Zara</h3>
+                    <p class="menu-card-desc">Dress glamour dengan sequin detail yang berkilau. Perfect untuk pesta malam atau acara special. Buat Anda jadi pusat perhatian!</p>
+                    <div class="card-details">
+                        <span class="card-stock"><i data-feather="package"></i> Stok: 12</span>
+                        <span class="card-category">Pesta</span>
+                    </div>
+                    <p class="menu-card-price">IDR 1.100.000</p>
+                    <button class="add-to-cart-btn" data-id="5">
+                        <i data-feather="shopping-cart"></i>
+                        Tambah ke Keranjang
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="menu-card" data-id="6" data-name="Dress Denica" data-price="1999000" data-category="pesta">
+                <div class="card-badges">
+                    <span class="badge-premium">Premium</span>
+                </div>
+                <button class="wishlist-btn" data-id="6" aria-label="Add to wishlist">
+                    <i data-feather="heart"></i>
+                </button>
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500" alt="Dress Denica" class="menu-card-img">
+                    <div class="card-overlay">
+                        <button class="quick-view-btn" data-id="6">
+                            <i data-feather="eye"></i> Lihat Detail
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-rating">
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <i data-feather="star" class="star-filled"></i>
+                        <span>(5.0)</span>
+                    </div>
+                    <h3 class="menu-card-title">Dress Denica</h3>
+                    <p class="menu-card-desc">Koleksi premium kami! Dress haute couture dengan design eksklusif. Limited edition hanya 5 pieces. Material imported berkualitas tinggi.</p>
+                    <div class="card-details">
+                        <span class="card-stock"><i data-feather="package"></i> Stok: 5</span>
+                        <span class="card-category">Premium</span>
+                    </div>
+                    <p class="menu-card-price">IDR 1.999.000</p>
+                    <button class="add-to-cart-btn" data-id="6">
+                        <i data-feather="shopping-cart"></i>
+                        Tambah ke Keranjang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-container">
+            <button class="close-modal" id="closeModal">
+                <i data-feather="x"></i>
+            </button>
+            <div class="modal-content">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="modal-details">
+                    <div class="modal-rating" id="modalRating"></div>
+                    <h2 id="modalTitle"></h2>
+                    <p class="modal-price" id="modalPrice"></p>
+                    <p class="modal-description" id="modalDescription"></p>
+                    
+                    <div class="modal-info">
+                        <div class="info-item">
+                            <i data-feather="package"></i>
+                            <span id="modalStock"></span>
+                        </div>
+                        <div class="info-item">
+                            <i data-feather="tag"></i>
+                            <span id="modalCategory"></span>
+                        </div>
+                    </div>
+
+                    <div class="modal-options">
+                        <div class="option-group">
+                            <label>Ukuran:</label>
+                            <div class="size-options">
+                                <button class="size-btn" data-size="S">S</button>
+                                <button class="size-btn" data-size="M">M</button>
+                                <button class="size-btn active" data-size="L">L</button>
+                                <button class="size-btn" data-size="XL">XL</button>
+                            </div>
+                        </div>
+                        <div class="option-group">
+                            <label>Warna:</label>
+                            <div class="color-options">
+                                <button class="color-btn active" data-color="black" style="background: #000;"></button>
+                                <button class="color-btn" data-color="white" style="background: #fff; border: 1px solid #ddd;"></button>
+                                <button class="color-btn" data-color="red" style="background: #e74c3c;"></button>
+                                <button class="color-btn" data-color="blue" style="background: #3498db;"></button>
+                            </div>
+                        </div>
+                        <div class="option-group">
+                            <label>Jumlah:</label>
+                            <div class="quantity-control">
+                                <button class="qty-btn" id="decreaseQty">-</button>
+                                <input type="number" id="modalQuantity" value="1" min="1" max="10" readonly>
+                                <button class="qty-btn" id="increaseQty">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button class="modal-wishlist-btn" id="modalWishlistBtn">
+                            <i data-feather="heart"></i>
+                        </button>
+                        <button class="modal-add-cart-btn" id="modalAddCartBtn">
+                            <i data-feather="shopping-cart"></i>
+                            Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-container checkout-modal">
+            <button class="close-modal" id="closeCheckoutModal">
+                <i data-feather="x"></i>
+            </button>
+            <div class="checkout-content">
+                <h2><i data-feather="credit-card"></i> Checkout</h2>
+                
+                <div class="checkout-sections">
+                    <div class="checkout-form-section">
+                        <h3>Informasi Pengiriman</h3>
+                        <form id="checkoutForm">
+                            <div class="form-group">
+                                <label>Nama Lengkap *</label>
+                                <input type="text" id="checkoutName" required placeholder="Masukkan nama lengkap">
+                            </div>
+                            <div class="form-group">
+                                <label>Email *</label>
+                                <input type="email" id="checkoutEmail" required placeholder="email@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>No. Telepon *</label>
+                                <input type="tel" id="checkoutPhone" required placeholder="08xxxxxxxxxx">
+                            </div>
+                            <div class="form-group">
+                                <label>Alamat Lengkap *</label>
+                                <textarea id="checkoutAddress" required placeholder="Jalan, Nomor, RT/RW, Kelurahan, Kecamatan" rows="3"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Kota *</label>
+                                    <input type="text" id="checkoutCity" required placeholder="Jakarta">
+                                </div>
+                                <div class="form-group">
+                                    <label>Kode Pos *</label>
+                                    <input type="text" id="checkoutPostal" required placeholder="12345">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Metode Pembayaran *</label>
+                                <select id="checkoutPayment" required>
+                                    <option value="">Pilih metode pembayaran</option>
+                                    <option value="transfer">Transfer Bank</option>
+                                    <option value="cod">COD (Cash on Delivery)</option>
+                                    <option value="ewallet">E-Wallet (GoPay/OVO/Dana)</option>
+                                    <option value="credit">Kartu Kredit</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Catatan (Opsional)</label>
+                                <textarea id="checkoutNotes" placeholder="Catatan tambahan untuk pesanan Anda" rows="2"></textarea>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="checkout-summary-section">
+                        <h3>Ringkasan Pesanan</h3>
+                        <div class="order-items" id="checkoutOrderItems"></div>
+                        <div class="order-summary">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="checkoutSubtotal">IDR 0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Ongkir:</span>
+                                <span id="checkoutShipping">IDR 25.000</span>
+                            </div>
+                            <div class="summary-row total-row">
+                                <span>Total:</span>
+                                <span id="checkoutTotal">IDR 0</span>
+                            </div>
+                        </div>
+                        <button class="place-order-btn" id="placeOrderBtn">
+                            <i data-feather="check-circle"></i>
+                            Buat Pesanan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-title">
+            <h2><span>Kontak</span> Kami</h2>
+            <p>Silakan hubungi kami untuk pemesanan, pertanyaan, atau kerja sama</p>
+        </div>
+
+        <div class="contact-row">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3967.30746246835!2d106.72762367409445!3d-6.089217659734581!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6a1d598949295b%3A0x6ea39a09c6074dc1!2sPIK2%20sunset%20point!5e0!3m2!1sen!2sid!4v1764648325158!5m2!1sen!2sid"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="map"
+            ></iframe>
+
+            <form id="contactForm" class="contact-form">
+                <div class="input-group">
+                    <i data-feather="user"></i>
+                    <input type="text" id="contactName" placeholder="Nama Lengkap" required>
+                </div>
+                <div class="input-group">
+                    <i data-feather="mail"></i>
+                    <input type="email" id="contactEmail" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <i data-feather="phone"></i>
+                    <input type="tel" id="contactPhone" placeholder="No. HP" required>
+                </div>
+                <div class="input-group">
+                    <i data-feather="message-square"></i>
+                    <textarea id="contactMessage" placeholder="Pesan Anda" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i data-feather="send"></i>
+                    Kirim Pesan
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BOUTIQUE<span>DELIMA</span></h3>
+                <p>Sentuhan keanggunan yang membuat Anda tampil berbeda dan percaya diri.</p>
+                <div class="socials">
+                    <a href="#" aria-label="Instagram"><i data-feather="instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i data-feather="twitter"></i></a>
+                    <a href="#" aria-label="Facebook"><i data-feather="facebook"></i></a>
+                    <a href="#" aria-label="YouTube"><i data-feather="youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">Tentang Kami</a>
+                    <a href="#menu">Koleksi</a>
+                    <a href="#contact">Kontak</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Informasi</h4>
+                <div class="footer-links">
+                    <a href="#">Cara Pemesanan</a>
+                    <a href="#">Kebijakan Privasi</a>
+                    <a href="#">Syarat & Ketentuan</a>
+                    <a href="#">FAQ</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Hubungi Kami</h4>
+                <div class="contact-info">
+                    <p><i data-feather="map-pin"></i> PIK2 Sunset Point, Jakarta</p>
+                    <p><i data-feather="phone"></i> +62 812-3456-7890</p>
+                    <p><i data-feather="mail"></i> info@boutiquedelima.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Boutique Delima. Created with <i data-feather="heart"></i> by Nur Indah Qamariah</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i data-feather="check-circle" class="toast-icon"></i>
+        <span class="toast-message"></span>
+    </div>
+
+    <!-- Feather Icons Initialize -->
+    <script>
+        feather.replace();
+    </script>
+
+    <!-- Main JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>
